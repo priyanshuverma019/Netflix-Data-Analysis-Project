@@ -1,6 +1,7 @@
 # Netflix Data Analysis Project
 
-**Author:** YOUR NAME
+**Author:** Priyanshu Kumar Verma
+
 **Dataset:** `data/Dataset.csv` – 8,790 Netflix titles (movies and TV shows, added 2008 – Sep 2021)
 
 An end-to-end data science project on the Netflix catalogue: cleaning, exploration, a recommender, trend forecasting, audience classification, and a business dashboard. Built with Python (pandas, matplotlib, seaborn, scikit-learn), plus an interactive HTML dashboard and a Power BI-ready data model.
