@@ -1,0 +1,15 @@
+Rating,Audience,Sort Order
+G,Kids,1
+TV-Y,Kids,2
+TV-G,Kids,3
+TV-Y7,Kids,4
+TV-Y7-FV,Kids,5
+PG,Teens,6
+TV-PG,Teens,7
+PG-13,Teens,8
+TV-14,Teens,9
+R,Adults,10
+TV-MA,Adults,11
+NC-17,Adults,12
+NR,Unrated,13
+UR,Unrated,14

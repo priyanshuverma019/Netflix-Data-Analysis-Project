@@ -1,0 +1,8 @@
+{
+  "name": "Netflix Data Analysis Project",
+  "dataColors": ["#E50914", "#221F1F", "#B1060F", "#8E8E93", "#F5A3A8", "#564D4D", "#831010", "#D0D0D4"],
+  "background": "#FFFFFF",
+  "foreground": "#221F1F",
+  "tableAccent": "#E50914",
+  "textClasses": {"title": {"fontFace": "Segoe UI Semibold", "color": "#221F1F"}}
+}

@@ -1,0 +1,5 @@
+,Genre Jaccard@5,Precision@5 (>=1 shared genre),Same-type rate@5
+Random baseline,0.099,0.249,0.584
+Genre-blind (dir+country+rating+type),0.286,0.527,0.869
+Genre only,0.98,1.0,1.0
+Full model (weighted),0.849,0.985,0.998

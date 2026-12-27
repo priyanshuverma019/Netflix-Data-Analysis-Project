@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Netflix Business Insights Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f6f6f7;--card:#fff;--tx:#1c1c1e;--mu:#6b6b70;--bd:#e3e3e6;--red:#e50914;--gr:#8e8e93;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141415;--card:#1f1f21;--tx:#f2f2f3;--mu:#a0a0a6;--bd:#333336;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141415;--card:#1f1f21;--tx:#f2f2f3;--mu:#a0a0a6;--bd:#333336;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0;font-size:1.6rem}h1 span{color:var(--red)}.sub{color:var(--mu);margin:4px 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.9rem}
+button.on{background:var(--red);border-color:var(--red);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:1.7rem;color:var(--red)}.kpi small,.card h2+p{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+h2{font-size:1rem;margin:0 0 2px}.card p{margin:0 0 8px;font-size:.82rem}
+.cv{position:relative;height:260px}
+.rec{margin-top:18px}.rec ol{margin:8px 0 0;padding-left:20px}.rec li{margin-bottom:8px}
+.note{color:var(--mu);font-size:.8rem;margin-top:14px}
+</style></head><body><main>
+<h1><span>Netflix</span> Business Insights Dashboard</h1>
+<p class="sub">Data Science Project · Task 6 · 8,786 cleaned titles (2008–Sep 2021)</p>
+<div class="bar" id="bar"></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card"><h2>Titles added per year</h2><p>2021 is a partial year (data ends 25 Sep).</p><div class="cv"><canvas id="c1"></canvas></div></div>
+<div class="card"><h2>Top 10 countries</h2><p>Titles with the country listed as a producer.</p><div class="cv"><canvas id="c2"></canvas></div></div>
+<div class="card"><h2>Top 10 genres</h2><p>Titles can carry several genres.</p><div class="cv"><canvas id="c3"></canvas></div></div>
+<div class="card"><h2>Audience mix</h2><p>Grouped from age ratings.</p><div class="cv"><canvas id="c4"></canvas></div></div>
+<div class="card"><h2>Additions by month</h2><p>Seasonality of new titles.</p><div class="cv"><canvas id="c5"></canvas></div></div>
+<div class="card"><h2>Release volume forecast</h2><p>Titles by release year; Holt damped trend (Task 4). Same for all filters.</p><div class="cv"><canvas id="c6"></canvas></div></div>
+</div>
+<div class="card rec"><h2>Predictive model summary (Task 5)</h2><p>Audience classifier: tuned Random Forest reaches about 72% accuracy (baseline 46%). Best-predicted class: Kids; hardest: Teens.</p></div>
+<div class="card rec"><h2>Business recommendations</h2><ol>
+<li><b>Lean into series.</b> TV shows were 46% of 2020 releases, up from roughly 20–27% in the early 2010s, and they are added the same year they release. Series build repeat viewing, so keep shifting budget toward them.</li>
+<li><b>Grow international catalogues.</b> International Movies is the largest genre (2,751 titles) and India (1,056) and the UK (638) follow the US (3,240). Expand regional content in India, South Korea, Japan, Spain and Mexico.</li>
+<li><b>Fill the kids gap.</b> Kids content is only 10% of the catalogue, yet our model recognises it best, so it is a clear, distinct segment. More family titles supports household subscriptions.</li>
+<li><b>Focus on quality over volume.</b> Release volume peaked in 2018 (1,144) and the forecast settles at roughly 700–900 a year, so curate rather than chase counts.</li>
+<li><b>Serve mid-teens.</b> Teen and adult content overlap most (Teens F1 0.67), and TV-MA plus TV-14 dominate. Dedicated teen-focused titles would sharpen this segment.</li>
+<li><b>Plan around July.</b> July is the busiest month for additions, so align marketing with it and test releases in quieter months.</li>
+<li><b>Fix metadata.</b> 29% of titles have no director. Better metadata improves search and the recommender (Task 3).</li></ol></div>
+<p class="note">Counts reflect this dataset sample, not Netflix’s full catalogue. Forecasts are trend-based and cannot anticipate events such as production disruptions.</p>
+</main>
+<script>
+const D={"All": {"n": 8786, "countries": [["United States", 3240], ["India", 1056], ["United Kingdom", 638], ["Pakistan", 420], ["Canada", 271], ["Japan", 259], ["South Korea", 214], ["France", 213], ["Spain", 182], ["Mexico", 138]], "genres": [["International Movies", 2751], ["Dramas", 2423], ["Comedies", 1673], ["International TV Shows", 1348], ["Documentaries", 869], ["Action & Adventure", 859], ["TV Dramas", 761], ["Independent Movies", 755], ["Children & Family Movies", 641], ["Romantic Movies", 616]], "added": [[2014, 24], [2015, 82], [2016, 426], [2017, 1185], [2018, 1647], [2019, 2013], [2020, 1879], [2021, 1498]], "audience": {"Adults": 4005, "Teens": 3793, "Kids": 906, "Unrated": 82}, "months": [737, 562, 739, 763, 632, 728, 827, 754, 769, 758, 705, 812], "n_countries": 85, "unknown_dir": 29.4}, "Movie": {"n": 6123, "countries": [["United States", 2395], ["India", 975], ["United Kingdom", 387], ["Canada", 187], ["France", 148], ["Spain", 129], ["Egypt", 109], ["Nigeria", 96], ["Mexico", 90], ["Japan", 87]], "genres": [["International Movies", 2751], ["Dramas", 2423], ["Comedies", 1673], ["Documentaries", 869], ["Action & Adventure", 859], ["Independent Movies", 755], ["Children & Family Movies", 641], ["Romantic Movies", 616], ["Thrillers", 575], ["Music & Musicals", 375]], "added": [[2014, 19], [2015, 56], [2016, 251], [2017, 836], [2018, 1236], [2019, 1422], [2020, 1284], [2021, 993]], "audience": {"Adults": 2860, "Teens": 2743, "Kids": 442, "Unrated": 78}, "months": [545, 382, 527, 549, 439, 492, 565, 518, 518, 543, 498, 547], "n_countries": 78, "unknown_dir": 2.8}, "TV Show": {"n": 2663, "countries": [["United States", 845], ["Pakistan", 349], ["United Kingdom", 251], ["Japan", 172], ["South Korea", 165], ["Canada", 84], ["India", 81], ["Taiwan", 71], ["France", 65], ["Spain", 53]], "genres": [["International TV Shows", 1348], ["TV Dramas", 761], ["TV Comedies", 573], ["Crime TV Shows", 469], ["Kids' TV", 448], ["Docuseries", 394], ["Romantic TV Shows", 370], ["Reality TV", 255], ["British TV Shows", 252], ["Anime Series", 174]], "added": [[2014, 5], [2015, 26], [2016, 175], [2017, 349], [2018, 411], [2019, 591], [2020, 595], [2021, 505]], "audience": {"Adults": 1145, "Teens": 1050, "Kids": 464, "Unrated": 4}, "months": [192, 180, 212, 214, 193, 236, 262, 236, 251, 215, 207, 265], "n_countries": 58, "unknown_dir": 90.6}, "release_hist": [[2010, 192], [2011, 185], [2012, 236], [2013, 286], [2014, 351], [2015, 555], [2016, 901], [2017, 1030], [2018, 1144], [2019, 1029], [2020, 953]], "forecast": [[2021, 884], [2022, 826], [2023, 780], [2024, 743], [2025, 714]], "models": {"Random Forest (tuned)": 0.741, "Gradient Boosting": 0.743, "Random Forest": 0.734, "KNN (k=15)": 0.719, "Logistic Regression": 0.694, "Decision Tree": 0.699, "Baseline (majority class)": 0.21}, "peak_added": 2013};let cur="All",ch={};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],RED="#e50914";
+const lab={All:"All titles",Movie:"Movies","TV Show":"TV shows"};
+function bar(){const b=document.getElementById("bar");b.innerHTML="";Object.keys(lab).forEach(k=>{const e=document.createElement("button");e.textContent=lab[k];e.className=k===cur?"on":"";e.onclick=()=>{cur=k;render()};b.appendChild(e)})}
+function mk(id,cfg){if(ch[id])ch[id].destroy();const tx=css("--mu"),gd=css("--bd");
+cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:{duration:300}},cfg.options||{});
+if(cfg.options.scales)for(const s of Object.values(cfg.options.scales)){s.ticks={color:tx};s.grid={color:gd}}
+cfg.options.plugins=Object.assign({legend:{display:false}},cfg.options.plugins||{});
+if(cfg.options.plugins.legend.display)cfg.options.plugins.legend.labels={color:tx};
+ch[id]=new Chart(document.getElementById(id),cfg)}
+function render(){try{bar();const d=D[cur],a=d.added,pk=a.reduce((m,x)=>x[1]>m[1]?x:m,a[0]);
+document.getElementById("kpis").innerHTML=[[d.n.toLocaleString(),"Titles"],[(d.n/D.All.n*100).toFixed(1)+"%","Share of catalogue"],[d.n_countries,"Countries"],[pk[0],"Peak year added ("+pk[1].toLocaleString()+")"],[d.unknown_dir+"%","Director missing"]].map(x=>`<div class="card kpi"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
+mk("c1",{type:"bar",data:{labels:a.map(x=>x[0]),datasets:[{data:a.map(x=>x[1]),backgroundColor:RED}]},options:{scales:{x:{},y:{beginAtZero:true}}}});
+mk("c2",{type:"bar",data:{labels:d.countries.map(x=>x[0]),datasets:[{data:d.countries.map(x=>x[1]),backgroundColor:RED}]},options:{indexAxis:"y",scales:{x:{beginAtZero:true},y:{}}}});
+mk("c3",{type:"bar",data:{labels:d.genres.map(x=>x[0]),datasets:[{data:d.genres.map(x=>x[1]),backgroundColor:"#b1060f"}]},options:{indexAxis:"y",scales:{x:{beginAtZero:true},y:{}}}});
+const au=["Adults","Teens","Kids","Unrated"].filter(k=>d.audience[k]);
+mk("c4",{type:"doughnut",data:{labels:au,datasets:[{data:au.map(k=>d.audience[k]),backgroundColor:[RED,"#8e8e93","#f5a3a8","#d0d0d4"],borderColor:css("--card")}]},options:{plugins:{legend:{display:true,position:"bottom"}}}});
+mk("c5",{type:"bar",data:{labels:MN,datasets:[{data:d.months,backgroundColor:RED}]},options:{scales:{x:{},y:{beginAtZero:true}}}});
+const h=D.release_hist,f=D.forecast,ys=h.map(x=>x[0]).concat(f.map(x=>x[0]));
+mk("c6",{type:"line",data:{labels:ys,datasets:[{label:"Actual",data:h.map(x=>x[1]).concat(f.map(()=>null)),borderColor:css("--tx"),tension:.25},{label:"Forecast",data:h.map((x,i)=>i===h.length-1?x[1]:null).concat(f.map(x=>x[1])),borderColor:RED,borderDash:[6,4],tension:.25}]},options:{plugins:{legend:{display:true,position:"bottom"}},scales:{x:{},y:{beginAtZero:true}}}})
+}catch(e){console.error(e)}}
+render();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+</script></body></html>

@@ -1,0 +1,8 @@
+Model,CV macro-F1,Test accuracy,Test macro-F1,Test weighted-F1
+Random Forest (tuned),0.716,0.721,0.741,0.72
+Gradient Boosting,0.707,0.723,0.743,0.722
+Random Forest,0.695,0.709,0.734,0.708
+KNN (k=15),0.691,0.702,0.719,0.702
+Logistic Regression,0.682,0.689,0.694,0.688
+Decision Tree,0.664,0.663,0.699,0.656
+Baseline (majority class),0.21,0.46,0.21,0.29

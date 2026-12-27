@@ -1,0 +1,150 @@
+{
+ "config": "{\"version\":\"5.53\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.55\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true}}",
+ "layoutOptimization": 0,
+ "resourcePackages": [
+  {
+   "resourcePackage": {
+    "disabled": false,
+    "items": [
+     {
+      "name": "CY24SU06",
+      "path": "BaseThemes/CY24SU06.json",
+      "type": 202
+     }
+    ],
+    "name": "SharedResources",
+    "type": 2
+   }
+  }
+ ],
+ "sections": [
+  {
+   "config": "{}",
+   "displayName": "Netflix Data Analysis",
+   "displayOption": 1,
+   "filters": "[]",
+   "height": 720.0,
+   "name": "ReportSection1",
+   "visualContainers": [
+    {
+     "config": "{\"name\":\"e4075a5c0c2142b8b1bc\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":0,\"width\":720,\"height\":55}}],\"singleVisual\":{\"visualType\":\"textbox\",\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Netflix Data Analysis Project\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontSize\":\"24pt\",\"color\":\"#E50914\"}}]}]}}]}}}",
+     "filters": "[]",
+     "height": 55,
+     "width": 720,
+     "x": 20,
+     "y": 10,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"e006e0bf910549eaaf7d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":760,\"y\":10,\"z\":0,\"width\":230,\"height\":55}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Titles.Type\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Type\"},\"Name\":\"Fact_Titles.Type\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 55,
+     "width": 230,
+     "x": 760,
+     "y": 10,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"4ddc361808d74266a2b3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1010,\"y\":10,\"z\":0,\"width\":250,\"height\":55}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Titles.Audience\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Audience\"},\"Name\":\"Fact_Titles.Audience\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 55,
+     "width": 250,
+     "x": 1010,
+     "y": 10,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"d2878b063114466c85ca\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":75,\"z\":0,\"width\":295,\"height\":85}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Titles.Total Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"},\"Name\":\"Fact_Titles.Total Titles\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total titles'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 85,
+     "width": 295,
+     "x": 20,
+     "y": 75,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"9810692dd46149bc9fbc\",\"layouts\":[{\"id\":0,\"position\":{\"x\":335,\"y\":75,\"z\":0,\"width\":295,\"height\":85}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Titles.Movie %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Movie %\"},\"Name\":\"Fact_Titles.Movie %\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Movie share'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 85,
+     "width": 295,
+     "x": 335,
+     "y": 75,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"10c1270b72864670b871\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":75,\"z\":0,\"width\":295,\"height\":85}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Titles.Countries\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Countries\"},\"Name\":\"Fact_Titles.Countries\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Countries'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 85,
+     "width": 295,
+     "x": 650,
+     "y": 75,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"96745ed176224b82a22b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":965,\"y\":75,\"z\":0,\"width\":295,\"height\":85}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Fact_Titles.Unknown Director %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Unknown Director %\"},\"Name\":\"Fact_Titles.Unknown Director %\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Director missing'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 85,
+     "width": 295,
+     "x": 965,
+     "y": 75,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"e550b179103e49c891a5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":170,\"z\":0,\"width\":410,\"height\":250}}],\"singleVisual\":{\"visualType\":\"columnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Titles.Year Added\",\"active\":true}],\"Series\":[{\"queryRef\":\"Fact_Titles.Type\"}],\"Y\":[{\"queryRef\":\"Fact_Titles.Total Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Year Added\"},\"Name\":\"Fact_Titles.Year Added\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Type\"},\"Name\":\"Fact_Titles.Type\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"},\"Name\":\"Fact_Titles.Total Titles\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Titles added per year (2021 partial)'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 250,
+     "width": 410,
+     "x": 20,
+     "y": 170,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"2bee931ec87f4a818293\",\"layouts\":[{\"id\":0,\"position\":{\"x\":435,\"y\":170,\"z\":0,\"width\":410,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Titles.Country (Top 10)\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Titles.Total Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Country (Top 10)\"},\"Name\":\"Fact_Titles.Country (Top 10)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"},\"Name\":\"Fact_Titles.Total Titles\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Top 10 countries'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 250,
+     "width": 410,
+     "x": 435,
+     "y": 170,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"6d4e6a9361ef48a78b48\",\"layouts\":[{\"id\":0,\"position\":{\"x\":850,\"y\":170,\"z\":0,\"width\":410,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Bridge_Genre.Genre (Top 10)\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Titles.Total Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"b\",\"Entity\":\"Bridge_Genre\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"b\"}},\"Property\":\"Genre (Top 10)\"},\"Name\":\"Bridge_Genre.Genre (Top 10)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"},\"Name\":\"Fact_Titles.Total Titles\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Top 10 genres'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 250,
+     "width": 410,
+     "x": 850,
+     "y": 170,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"ed943a8ca9054044bf1e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":430,\"z\":0,\"width\":410,\"height\":270}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Titles.Audience\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Titles.Total Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Audience\"},\"Name\":\"Fact_Titles.Audience\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"},\"Name\":\"Fact_Titles.Total Titles\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Audience mix'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 270,
+     "width": 410,
+     "x": 20,
+     "y": 430,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"c059c0b7a9ea435cbe45\",\"layouts\":[{\"id\":0,\"position\":{\"x\":435,\"y\":430,\"z\":0,\"width\":410,\"height\":270}}],\"singleVisual\":{\"visualType\":\"columnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Dim_Date.Month\",\"active\":true}],\"Y\":[{\"queryRef\":\"Fact_Titles.Total Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Dim_Date\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"Fact_Titles\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Month\"},\"Name\":\"Dim_Date.Month\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Total Titles\"},\"Name\":\"Fact_Titles.Total Titles\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Additions by month'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 270,
+     "width": 410,
+     "x": 435,
+     "y": 430,
+     "z": 0
+    },
+    {
+     "config": "{\"name\":\"123fbffd16bf4a49a2df\",\"layouts\":[{\"id\":0,\"position\":{\"x\":850,\"y\":430,\"z\":0,\"width\":410,\"height\":270}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Fact_Forecast.Year\",\"active\":true}],\"Series\":[{\"queryRef\":\"Fact_Forecast.Series\"}],\"Y\":[{\"queryRef\":\"Fact_Forecast.Forecast Titles\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Fact_Forecast\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Year\"},\"Name\":\"Fact_Forecast.Year\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Series\"},\"Name\":\"Fact_Forecast.Series\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Forecast Titles\"},\"Name\":\"Fact_Forecast.Forecast Titles\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Release volume: actual vs forecast'\"}}}}}]}}}",
+     "filters": "[]",
+     "height": 270,
+     "width": 410,
+     "x": 850,
+     "y": 430,
+     "z": 0
+    }
+   ],
+   "width": 1280.0
+  }
+ ]
+}

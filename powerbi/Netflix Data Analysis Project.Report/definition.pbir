@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Netflix Data Analysis Project.SemanticModel"
+    },
+    "byConnection": null
+  }
+}
